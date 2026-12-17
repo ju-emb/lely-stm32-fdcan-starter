@@ -28,5 +28,16 @@ git clone --recurse-submodules https://github.com
 2. Export the static C Object Dictionary (`File → Export C Static Device (dcf2c)...`) into `Core/Src/`.
 3. Pass the generated `co_sdev` struct to `Lely_CANopen_Init(&hfdcan1, &my_device_sdev, node_id)` and call `Lely_CANopen_Process()` in your main loop.
 
+## Companion Workbench (EDS & Bus Design)
+
+- **[Open EDS Studio](https://github.com)** — Visual CANopen Device Architect, 64-bit PDO Frame Mapper, and EDA Bus Schematic workbench used to design `.eds` files and generate the static `*_sdev.c` Object Dictionaries for this starter project.
+
+## Acknowledgments
+
+- **[Lely CANopen (`lely-core`)](https://gitlab.com)** — Upstream open-source C/C++ CANopen protocol stack and `dcf2c` code generator.
+- **[STMicroelectronics STM32Cube / HAL_FDCAN](https://st.com)** — Hardware abstraction layer enabling portable Bosch M_CAN operation across STM32 families.
+
 ## License
-- The `shared_lely` bridge and starter configuration are released under the **Apache-2.0 License** (matching upstream `lely-core`).
+
+- The `shared_lely` bridge, starter configuration, and original example code in this repository are licensed under the **MIT License** (see `LICENSE`).
+- Upstream `lely-core` (included as a Git submodule) is licensed under the **Apache-2.0 License**, and generated STM32Cube HAL/CMSIS files remain under STMicroelectronics' respective license terms.
