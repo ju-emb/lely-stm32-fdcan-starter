@@ -1,0 +1,28 @@
+# STM32CubeIDE build outputs
+cWS/DIO_4Ix4O_LelyCO/Debug/
+Debug/
+Release/
+*.elf
+*.bin
+*.hex
+*.map
+*.list
+*.su
+*.cyclo
+*.d
+*.o
+
+# Eclipse / STM32CubeIDE workspace metadata (keep project .project & .cproject, ignore workspace .metadata)
+cWS/.metadata/
+cWS/.plugins/
+.metadata/
+.settings/
+*.launch
+
+# Python / Lely dcf2c caches
+__pycache__/
+*.py[cod]
+
+# OS metadata
+.DS_Store
+Thumbs.db

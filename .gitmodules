@@ -1,0 +1,3 @@
+[submodule "drivers/lely_stm32_fdcan/Library/lely-core"]
+	path = shared_lely/Library/lely-core
+	url = https://gitlab.com/lely_industries/lely-core.git
