@@ -2,7 +2,7 @@
 
 #define CO_SDEV_STRING(s)	s
 
-const struct co_sdev io_4in_4out_sdev = {
+const struct co_sdev sdev_io_4in_4out = {
 	.id = 0xff,
 	.name = NULL,
 	.vendor_name = CO_SDEV_STRING("NAP"),

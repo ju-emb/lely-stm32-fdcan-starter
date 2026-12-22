@@ -16,8 +16,8 @@
   ******************************************************************************
 */
 
-#ifndef INC_EEPROM_H_
-#define INC_EEPROM_H_
+#ifndef INC_ZD24C08A_EEPROM_H_
+#define INC_ZD24C08A_EEPROM_H_
 
 
 #include "main.h"
@@ -30,4 +30,4 @@ void EEPROM_PageErase (uint16_t page);
 void EEPROM_Write_NUM (uint16_t page, uint16_t offset, float  fdata);
 float EEPROM_Read_NUM (uint16_t page, uint16_t offset);
 
-#endif /* INC_EEPROM_H_ */
+#endif /* INC_ZD24C08A_EEPROM_H_ */

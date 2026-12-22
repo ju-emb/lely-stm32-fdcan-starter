@@ -1,5 +1,12 @@
 # STM32CubeIDE build outputs
+# Ignore everything in cWS/ by default (lab-rat projects, .metadata, .plugins)
+cWS/*
+# Whitelist ONLY the official starter template project
+!cWS/DIO_4Ix4O_LelyCO/
+
+# STM32CubeIDE build outputs (inside DIO_4Ix4O_LelyCO and anywhere else)
 cWS/DIO_4Ix4O_LelyCO/Debug/
+cWS/DIO_4Ix4O_LelyCO/Release/
 Debug/
 Release/
 *.elf
@@ -12,9 +19,7 @@ Release/
 *.d
 *.o
 
-# Eclipse / STM32CubeIDE workspace metadata (keep project .project & .cproject, ignore workspace .metadata)
-cWS/.metadata/
-cWS/.plugins/
+# Eclipse / STM32CubeIDE metadata & launch configs
 .metadata/
 .settings/
 *.launch
@@ -26,3 +31,4 @@ __pycache__/
 # OS metadata
 .DS_Store
 Thumbs.db
+

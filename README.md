@@ -36,6 +36,7 @@ git clone --recurse-submodules https://github.com
 
 - **[Lely CANopen (`lely-core`)](https://gitlab.com)** — Upstream open-source C/C++ CANopen protocol stack and `dcf2c` code generator.
 - **[STMicroelectronics STM32Cube / HAL_FDCAN](https://st.com)** — Hardware abstraction layer enabling portable Bosch M_CAN operation across STM32 families.
+- **AI-Assisted Development:** Architected, tested on physical STM32 CANopen hardware, and maintained by the project author, with code generation and refactoring assistance from Google's AI assistant.
 
 ## License
 

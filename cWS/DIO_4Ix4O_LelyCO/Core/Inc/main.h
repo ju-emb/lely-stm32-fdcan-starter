@@ -40,9 +40,10 @@ extern "C" {
 #include "usart_Cmd_Handler.h"
 #include "version.h"
 #include "io.h"
-#include "FDCanDevice_L.h"
-#include "EEPROM.h"
+#include "ZD24C08A_EEPROM.h"
 #include "device_config.h"
+#include "sdev_io_4in_4out.h"
+#include <lely_node.h>
 #include "canopen_app.h"
 
 
@@ -50,7 +51,10 @@ extern "C" {
 
 /* Exported types ------------------------------------------------------------*/
 /* USER CODE BEGIN ET */
-
+extern jg_uart_t jg_uart1;
+extern uint8_t debug_Level;
+extern uint8_t print_Outputs;
+extern uint8_t print_Inputs;
 /* USER CODE END ET */
 
 /* Exported constants --------------------------------------------------------*/

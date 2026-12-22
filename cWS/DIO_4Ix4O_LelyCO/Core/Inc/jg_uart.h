@@ -8,8 +8,8 @@
 #ifndef INC_JG_UART_H_
 #define INC_JG_UART_H_
 
-#define RX_BUFFER_SIZE 64
-#define TX_BUFFER_SIZE 64
+#define RX_BUFFER_SIZE 128
+#define TX_BUFFER_SIZE 128
 
 typedef  enum {
 	uCmdMode_Unknown,

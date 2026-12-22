@@ -19,11 +19,10 @@
 #endif
 
 uint8_t debug_Level;
-extern can_device_t can_device_1;
+
 extern uint8_t print_Outputs;
 extern uint8_t print_Inputs;
-extern jg_uart_t jg_uart1;
-extern dev_config_t g_dev_cfg;
+
 
 
 int init_UARTCmdHandler(jg_uart_t *jg_u) {
@@ -65,7 +64,7 @@ void handle_CLI_CMD_I(jg_uart_t	*jg_u) {
 		print_Inputs = 1;
 		break;
 	case 'I':
-		print_config(&g_dev_cfg);
+		print_config(&dev_config);
 		break;
 	}
 
@@ -75,7 +74,7 @@ void handle_CLI_CMD_W(jg_uart_t	*jg_u) {
 	uart_printf(jg_u,CRLF);
 	switch (jg_u->rx_buffer[2]){
 	case 'd':	//write device config to eeprom
-		write_config(&g_dev_cfg);
+		write_config(&dev_config);
 		break;
 	}
 }
@@ -113,11 +112,11 @@ void handle_CLI_CMD_S(jg_uart_t	*jg_u) {
 			HAL_Delay(100);
 
 			if (uval1 == 0) {
-				can_device_1.outputs &= ~(1 << (uval-1));
+				dev_config.io.do_bank &= ~(1 << (uval-1));
 			} else {
-				can_device_1.outputs |= (1 << (uval-1));
+				dev_config.io.do_bank |= (1 << (uval-1));
 			}
-			set_Outputs();
+			set_Outputs(&dev_config);
 		}
 		break;
 

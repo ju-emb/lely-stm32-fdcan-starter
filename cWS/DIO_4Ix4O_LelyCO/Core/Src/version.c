@@ -5,21 +5,20 @@
  *      Author: sgrunza
  */
 
-#define SYSTEM "CAN DIO x4"
-#define REVISION "00.05"
+#include "main.h"
 
-char  gVersion[]     = REVISION;
-char  gVersionInfo[] = "from " __DATE__ " at " __TIME__ ".";
-char  gVersionString[] = SYSTEM " " REVISION " from " __DATE__ " at " __TIME__ ".\n\r";
-
-/*
-void  cmd_version( xComPortHandle console_port, char * msg )
-{
-   vSerialPutString( console_port, "Version ", 0 );
-   vSerialPutString( console_port, gVersion, 0 );
-   vSerialPutString( console_port, "  ", 0 );
-   vSerialPutString( console_port, gVersionInfo, 0 );
-   vSerialPutString( console_port, "\r\n", 0 );
-   return;
+uint32_t Version_GetSerialNumber(void) {
+	/* Derive deterministic 32-bit board serial from STM32 96-bit Unique Device ID */
+	return HAL_GetUIDw0() ^ HAL_GetUIDw1() ^ HAL_GetUIDw2();
 }
-*/
+
+void Version_PrintBanner(void) {
+	uart_printf(&jg_uart1, "\r\n=== %s (%s) | FW v%s ===\r\n",
+	FW_DEVICE_NAME, FW_HW_VERSION, FW_SW_VERSION_STR);
+	uart_printf(&jg_uart1,
+			"CANopen 0x1018 -> Vendor: 0x%08lX | Product: 0x%08lX | Rev: 0x%08lX | SN: 0x%08lX\r\n",
+			(unsigned long) CO_VENDOR_ID, (unsigned long) CO_PRODUCT_CODE,
+			(unsigned long) CO_REVISION_NUMBER,
+			(unsigned long) Version_GetSerialNumber());
+}
+

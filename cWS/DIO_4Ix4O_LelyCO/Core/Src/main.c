@@ -62,10 +62,6 @@ dev_config_t g_dev_cfg;
 uint8_t print_Inputs = 0;
 uint8_t print_Outputs = 0;
 
-extern can_device_t can_device_1;
-uint8_t sendcm = 0;
-extern uint8_t busWasOff;
-extern uint8_t txWasBusy;
 
 /* USER CODE END PV */
 
@@ -96,30 +92,35 @@ void sysTick_CB(void) {
 		//sendcm = 1;
 	}
 	//uct_TimeTicker_CB();
-	get_Inputs();
+	get_Inputs(&dev_config);
 
 }
 
-void setupSystem(void) {
+void setupSystem(void)
+{
+    if (init_JG_Uart(&jg_uart1, &huart1) == 0) {
+        snprintf((char *)jg_uart1.name, sizeof(jg_uart1.name), "IO_U1");
+        if (jg_uart1.isBridged == 0) {
+            init_UARTCmdHandler(&jg_uart1);
+        }
+    }
 
-	if (init_JG_Uart(&jg_uart1, &huart1) == 0) {
-		sprintf((char*) &jg_uart1.name, "IO_U1");
-		if (jg_uart1.isBridged == 0) {
-			init_UARTCmdHandler(&jg_uart1);
-		}
-	}
-	uart_printf(&jg_uart1, gVersionString);
-	uart_printf(&jg_uart1, "\n\rHello Ju\n\r");
+    Version_PrintBanner();
 
-	HAL_Delay(500);
+    if (init_config(&dev_config) != 0) {
+        uart_printf(&jg_uart1, "[WARN] EEPROM init_config failed, using defaults\r\n");
+    }
+    print_config(&dev_config);
 
-	set_EnableInputs(1);
-	//uart_printf(&jg_uart1, "check i2C \n\r");
-	//check_I2C_Devices();
+	 if (CanopenApp_Init(&hfdcan1, &sdev_io_4in_4out, &dev_config) != 0) {
+		 uart_printf(&jg_uart1, "Error in CanopenApp_Init\n\r");
+		 Error_Handler();
+	 }
 
-	bool i = CANopen_App_Init(&g_dev_cfg);
+	 HAL_Delay(100);
+	 uart_printf(&jg_uart1, "after canopen_app_init\n\r");
 
-	uart_printf(&jg_uart1, "after CANopen_App_Init %d\n\r", i);
+
 }
 
 /* USER CODE END 0 */
@@ -132,7 +133,8 @@ int main(void)
 {
 
   /* USER CODE BEGIN 1 */
-	uint16_t old_Input = 0;
+	uint8_t old_inputs = 0xFFU;
+	uint8_t old_outputs = 0xFFU;
   /* USER CODE END 1 */
 
   /* MCU Configuration--------------------------------------------------------*/
@@ -166,14 +168,25 @@ int main(void)
   /* USER CODE BEGIN WHILE */
 	while (1) {
 
-		if (old_Input != can_device_1.inputs) {
-			old_Input = can_device_1.inputs;
-			printInputs();
+		get_Inputs(&dev_config);
+		if (old_inputs != dev_config.io.di_bank) {
+		    old_inputs = dev_config.io.di_bank;
+		    printInputs(&dev_config);
 		}
+
+		uint16_t cur_outputs = (uint16_t)dev_config.io.applied_do |
+		                       ((uint16_t)(dev_config.io.applied_do & 0x03U) << 8);
+
+		if (old_outputs != cur_outputs) {
+		    old_outputs = cur_outputs;
+		    printOutputs(&dev_config);
+		}
+
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
-		CANopen_App_Process();
+
+		CanopenApp_Process(&dev_config);
 
 		if (jg_uart1.cmd != 0) {
 			handle_UART_Cmd(&jg_uart1);
