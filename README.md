@@ -1,4 +1,5 @@
 # lely-stm32-fdcan-starter
+> **Status — Work in Progress:** This repository, its companion workbench ([Open EDS Studio](https://github.com)), and the [device creation workflow](docs/WORKFLOW.md) are under active development and field testing. Interfaces, templates, and documentation may continue to evolve.
 
 Portable, bare-metal starter workspace for running the **Lely CANopen (`lely-core`)** C stack on any STM32 microcontroller equipped with the **HAL_FDCAN** peripheral (STM32G0B1, STM32G4, STM32H5, STM32H7, STM32U5).
 
@@ -31,6 +32,9 @@ git clone --recurse-submodules https://github.com
 ## Companion Workbench (EDS & Bus Design)
 
 - **[Open EDS Studio](https://github.com)** — Visual CANopen Device Architect, 64-bit PDO Frame Mapper, and EDA Bus Schematic workbench used to design `.eds` files and generate the static `*_sdev.c` Object Dictionaries for this starter project.
+
+## End-to-End Device Creation Workflow (docs/WORKFLOW.md) 
+- Complete step-by-step guide for bringing up a new STM32 CANopen node from STM32CubeMX and dev_config_t through Open EDS Studio and live SocketCAN verification.
 
 ## Acknowledgments
 
